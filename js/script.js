@@ -43,7 +43,7 @@ function typeEffect() {
 
     const currentPhrase = phrases[phraseIndex];
 
-    // Avança ou recua um caractere
+    // Alterna entre escrever e apagar a frase atual, simulando digitação humana
     if (!isDeleting) {
         typedEl.textContent = currentPhrase.slice(0, charIndex + 1);
         charIndex++;
@@ -52,20 +52,20 @@ function typeEffect() {
         charIndex--;
     }
 
-    // Chegou ao fim da frase: pausa e começa a apagar
+    // Quando a frase termina, faz uma pausa antes de começar a apagar
     if (!isDeleting && charIndex === currentPhrase.length) {
         isDeleting = true;
         setTimeout(typeEffect, 1600);
         return;
     }
 
-    // Apagou tudo: avança para a próxima frase
+    // Quando apaga tudo, prepara a próxima frase em ciclo infinito
     if (isDeleting && charIndex === 0) {
         isDeleting   = false;
         phraseIndex  = (phraseIndex + 1) % phrases.length;
     }
 
-    // Velocidade: apagar é mais rápido que digitar
+    // A remoção é mais rápida para deixar o efeito visual mais natural
     const speed = isDeleting ? 40 : 85;
     setTimeout(typeEffect, speed);
 }
@@ -83,6 +83,7 @@ const navList   = document.getElementById("navList");
 
 if (navToggle && navList) {
 
+    // Abre e fecha o menu mobile e atualiza o estado acessível do botão
     navToggle.addEventListener("click", () => {
         const isOpen = navList.classList.toggle("open");
         navToggle.classList.toggle("open", isOpen);
@@ -98,7 +99,7 @@ if (navToggle && navList) {
         });
     });
 
-    // Fecha o menu ao clicar fora dele
+    // Fecha o menu ao clicar fora dele para evitar que ele fique preso aberto
     document.addEventListener("click", (e) => {
         if (!navToggle.contains(e.target) && !navList.contains(e.target)) {
             navList.classList.remove("open");
@@ -117,7 +118,7 @@ const allNavLinks = document.querySelectorAll(".nav__link");
 const allSections = document.querySelectorAll("main section[id]");
 
 function updateActiveLink() {
-    // Adiciona deslocamento para detectar a seção ligeiramente antes
+    // Pequena margem para marcar a seção ativa antes do topo encostar na viewport
     const scrollY = window.scrollY + 100;
 
     allSections.forEach((section) => {
@@ -128,7 +129,7 @@ function updateActiveLink() {
 
         if (link) {
             if (scrollY >= top && scrollY < bottom) {
-                // Remove ativo de todos e aplica apenas ao atual
+                // Garante que apenas um link fique destacado por vez
                 allNavLinks.forEach((l) => l.classList.remove("active"));
                 link.classList.add("active");
             }
@@ -145,17 +146,17 @@ window.addEventListener("scroll", updateActiveLink, { passive: true });
 
 const revealEls = document.querySelectorAll(".reveal");
 
-// Cria o observer: dispara quando o elemento chega a 12% na viewport
+// Observa elementos com a classe .reveal e anima quando eles entram na tela
 const revealObserver = new IntersectionObserver(
     (entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
                 entry.target.classList.add("visible");
 
-                // Aciona as skill bars de elementos dentro do revelado
+                // Se houver barras de habilidade dentro do bloco revelado, anima sua largura
                 animateSkillBarsIn(entry.target);
 
-                // Para de observar após revelar (executa apenas uma vez)
+                // Para de observar depois da primeira exibição para não repetir a animação
                 revealObserver.unobserve(entry.target);
             }
         });
@@ -179,6 +180,7 @@ function animateSkillBarsIn(parent) {
     parent.querySelectorAll(".skill-bar__fill").forEach((fill) => {
         const level = fill.style.getPropertyValue("--level");
         if (level) {
+            // A largura real vem do CSS inline da própria barra
             fill.style.width = level;
         }
     });
@@ -202,7 +204,7 @@ function animateCounters() {
     const heroSection = document.getElementById("home");
     if (!heroSection) return;
 
-    // Verifica se o fundo do hero já saiu da viewport
+    // Só inicia quando o hero já saiu parcialmente da tela
     if (heroSection.getBoundingClientRect().bottom > window.innerHeight * 0.7) return;
 
     countersStarted = true;
@@ -233,33 +235,35 @@ animateCounters(); // Roda na carga, caso a página já esteja rolada
 
 const projectFilterBtns = document.querySelectorAll(".filter-btn[data-filter]");
 const projectCards      = document.querySelectorAll(".project-card[data-category]");
+let activeProjectCategory = "all";
+
+function applyProjectFilters() {
+    projectCards.forEach((card) => {
+        const categories = (card.getAttribute("data-category") || "").split(/\s+/);
+        const isVisible = activeProjectCategory === "all" || categories.includes(activeProjectCategory);
+
+        card.classList.toggle("hidden", !isVisible);
+        if (isVisible) {
+            card.classList.remove("visible");
+            void card.offsetWidth;
+            card.classList.add("visible");
+        }
+    });
+}
 
 projectFilterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-        const filter = btn.getAttribute("data-filter");
+        activeProjectCategory = btn.getAttribute("data-filter");
 
         // Atualiza botão ativo
         projectFilterBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
 
-        // Exibe ou oculta cada card conforme a categoria (suporta múltiplas categorias por card)
-        projectCards.forEach((card) => {
-            const categoryAttr = card.getAttribute("data-category") || "";
-            // Divide em palavras (categorias)
-            const categories = categoryAttr.split(/\s+/);
-            const isVisible = filter === "all" || categories.includes(filter);
-
-            if (isVisible) {
-                card.classList.remove("hidden");
-                card.classList.remove("visible");
-                void card.offsetWidth;
-                card.classList.add("visible");
-            } else {
-                card.classList.add("hidden");
-            }
-        });
+        applyProjectFilters();
     });
 });
+
+applyProjectFilters();
 
 
 /* ============================================================
@@ -277,6 +281,7 @@ videoFilterBtns.forEach((btn) => {
         videoFilterBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
 
+        // Mesma lógica dos projetos, mas aplicada aos vídeos
         videoCards.forEach((card) => {
             const category  = card.getAttribute("data-video-category");
             const isVisible = filter === "all" || category === filter;
@@ -303,6 +308,7 @@ const scrollProgressBar = document.getElementById("scrollProgress");
 window.addEventListener("scroll", () => {
     if (!scrollProgressBar) return;
 
+    // Calcula o progresso da rolagem em porcentagem da página total
     const scrollTop  = window.scrollY;
     const docHeight  = document.documentElement.scrollHeight - window.innerHeight;
     const percentage = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
@@ -319,6 +325,7 @@ const header = document.getElementById("header");
 
 window.addEventListener("scroll", () => {
     if (!header) return;
+    // Adiciona sombra no topo para reforçar a sensação de profundidade ao rolar
     header.classList.toggle("scrolled", window.scrollY > 20);
 }, { passive: true });
 
@@ -353,7 +360,7 @@ if (contactForm) {
     contactForm.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        // Valida os campos obrigatórios antes de "enviar"
+        // Faz uma validação simples no front-end antes de simular o envio
         const name    = contactForm.querySelector("#name");
         const email   = contactForm.querySelector("#email");
         const message = contactForm.querySelector("#message");
@@ -363,8 +370,8 @@ if (contactForm) {
             return;
         }
 
-        // Simulação de envio bem-sucedido
-        // Em produção: substitua por uma chamada fetch() para um back-end ou serviço como EmailJS
+        // Simulação de envio bem-sucedido.
+        // Em produção, isso pode ser trocado por fetch() ou por um serviço como EmailJS.
         showToast("✅ Mensagem enviada! Retorno em breve.", "success");
         contactForm.reset();
     });

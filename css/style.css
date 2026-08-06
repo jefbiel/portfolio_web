@@ -556,17 +556,23 @@ main section[id] {
 
 .about__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
-        "bio recognitions"
-        "skills recognitions";
+        "bio bio"
+        "recognitions skills";
     gap: var(--space-xl);
     margin-bottom: var(--space-xl);
-    align-items: start;
+    align-items: stretch;
+     /* Bio em destaque no topo e dois blocos complementares abaixo */
 }
 
 .about__bio {
     grid-area: bio;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(28, 35, 51, 0.95), rgba(22, 27, 34, 0.88));
+    box-shadow: var(--shadow-sm);
 }
 
 .about__recognitions {
@@ -602,6 +608,9 @@ main section[id] {
     border: 1px solid var(--border);
     background: linear-gradient(180deg, rgba(28, 35, 51, 0.95), rgba(22, 27, 34, 0.88));
     box-shadow: var(--shadow-sm);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .about__recognitions h3,
@@ -615,6 +624,7 @@ main section[id] {
 .recognition-list {
     display: grid;
     gap: 1rem;
+     /* Lista simples para empilhar os cards de reconhecimento */
 }
 
 .recognition-item {
@@ -665,6 +675,7 @@ main section[id] {
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
+    flex: 1;
 }
 
 .skill-item__header {
@@ -1538,6 +1549,16 @@ main section[id] {
     .hero {
         overflow: visible;
         padding-top: calc(var(--space-xl) + 0.5rem);
+    }
+
+    .hero__container,
+    .hero__text,
+    .hero__image {
+        min-width: 0;
+    }
+
+    .hero__container {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     /* Exibe o botão hamburguer */
