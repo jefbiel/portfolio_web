@@ -3,1045 +3,533 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfólio de Gabriel Mendonça — Estudante de Engenharia de Software e Desenvolvedor Web.">
+    <meta name="description" content="Portfólio de Gabriel Mendonça — Estudante de Engenharia de Software. Apps web e mobile, APIs, IoT e IA.">
+    <meta name="theme-color" content="#F4F2EE">
     <title>Gabriel Mendonça | Portfólio</title>
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Ícones: PNG para Safari/iOS, SVG para os demais -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-    <!-- Google Fonts: Inter (corpo) + Fira Code (mono / typing) -->
+    <!-- Fontes: Space Grotesk (títulos) · Inter (texto) · JetBrains Mono (rótulos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Folha de estilos principal -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/src/style.css">
+    <script>document.documentElement.classList.add('js'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+    <script type="module" src="/src/main.js"></script>
 </head>
-<body>
+<body class="is-loading">
 
-    <!-- ================================================
-         BARRA DE PROGRESSO DE SCROLL (topo da página)
-    ================================================ -->
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <!--
+        Tradução: o texto em português fica aqui no HTML.
+        data-i18n="chave"        → troca o texto
+        data-i18n-html="chave"   → troca o HTML (quando há <span> dentro)
+        data-i18n-attr="atributo:chave; ..." → troca atributos (alt, aria-label)
+        As versões em inglês e espanhol estão em src/i18n.js.
+    -->
 
-    <!-- ================================================
-         CABEÇALHO / NAVEGAÇÃO
-    ================================================ -->
+    <a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+
+    <!-- Cortina de entrada -->
+    <div class="intro" aria-hidden="true">
+        <div class="intro__cols"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="intro__content">
+            <div class="intro__top">
+                <span class="intro__mark">GM<span class="accent">.</span></span>
+                <span>Gabriel Mendonça — <span data-i18n="nav.portfolio">Portfólio</span> ©<span id="introYear"></span></span>
+            </div>
+            <span class="intro__word" id="introWord">Web</span>
+            <div class="intro__bottom">
+                <span class="intro__count" id="introCount">000</span>
+                <span class="intro__label" data-i18n="intro.loading">Carregando</span>
+            </div>
+            <div class="intro__bar"><span id="introBar"></span></div>
+        </div>
+    </div>
+
+    <!-- Barra de progresso de scroll -->
+    <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+    <!-- Cursor personalizado (só em mouse) -->
+    <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+
+    <!-- ================= CABEÇALHO ================= -->
     <header class="header" id="header">
-        <nav class="nav container">
+        <a href="#home" class="header__logo" data-i18n-attr="aria-label:nav.home" aria-label="Início">GM<span class="accent">.</span> <span class="header__logo-sub" data-i18n="nav.portfolio">Portfólio</span></a>
 
-            <!-- Logo -->
-            <a href="#home" class="nav__logo">
-                GM<span class="nav__logo-dot">.</span>
-            </a>
-
-            <!-- Links de navegação -->
-            <ul class="nav__list" id="navList" role="list">
-                <li><a href="#home"      class="nav__link active">Início</a></li>
-                <li><a href="#about"     class="nav__link">Sobre</a></li>
-                <li><a href="#projects"  class="nav__link">Projetos</a></li>
-                <!-- <li><a href="#games"     class="nav__link">Jogos</a></li> -->
-                <li><a href="#documents" class="nav__link">Estudos</a></li>
-                <li><a href="#videos"    class="nav__link">Vídeos</a></li>
-                <li><a href="#contact"   class="nav__link">Contato</a></li>
+        <nav class="nav" data-i18n-attr="aria-label:nav.label" aria-label="Navegação principal">
+            <ul class="nav__list" id="navList">
+                <li><a href="#sobre" class="nav__link" data-i18n="nav.about">Sobre</a></li>
+                <li><a href="#premios" class="nav__link" data-i18n="nav.awards">Prêmios</a></li>
+                <li><a href="#projetos" class="nav__link" data-i18n="nav.projects">Projetos</a></li>
+                <li><a href="#estudos" class="nav__link" data-i18n="nav.studies">Estudos</a></li>
+                <li><a href="#videos" class="nav__link" data-i18n="nav.videos">Vídeos</a></li>
+                <li><a href="#contato" class="nav__link" data-i18n="nav.contact">Contato</a></li>
             </ul>
-
-            <!-- Botão hamburguer (mobile) -->
-            <button class="nav__toggle" id="navToggle"
-                    aria-label="Abrir menu"
-                    aria-expanded="false"
-                    aria-controls="navList">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
         </nav>
+
+        <div class="header__right">
+            <span class="header__status"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.status">Eng. de Software · FIAP</span></span>
+
+            <div class="lang" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Idioma">
+                <button class="lang__btn is-active" data-lang="pt" aria-pressed="true" lang="pt-BR" aria-label="Português">PT</button>
+                <button class="lang__btn" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+                <button class="lang__btn" data-lang="es" aria-pressed="false" lang="es" aria-label="Español">ES</button>
+            </div>
+
+            <button class="nav__toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navList">
+                <span></span><span></span>
+            </button>
+        </div>
     </header>
 
-    <!-- ================================================
-         CONTEÚDO PRINCIPAL
-    ================================================ -->
-    <main>
+    <main id="main">
 
-        <!-- ========== 1. HERO ========== -->
-        <section id="home" class="hero" aria-label="Apresentação">
-            <div class="container hero__container">
-
-                <!-- Texto do Hero -->
-                <div class="hero__text">
-                    <span class="hero__greeting">👋 Olá, eu sou</span>
-
-                    <h1 class="hero__name">
-                        Gabriel<br>
-                        <span class="text-gradient">Mendonça</span>
-                    </h1>
-
-                    <!-- Linha de texto animado (typing effect) -->
-                    <p class="hero__role" aria-live="polite">
-                        <span class="hero__typed" id="typedText"></span><span class="hero__caret" aria-hidden="true">|</span>
-                    </p>
-
-                    <p class="hero__description">
-                        Estudante de Engenharia de Software apaixonado por criar interfaces
-                        modernas, explorar novas tecnologias e transformar ideias em projetos reais.
-                    </p>
-
-                    <!-- Botões de ação -->
-                    <div class="hero__cta">
-                        <a href="#projects" class="btn btn--primary">Ver Projetos</a>
-                        <a href="#contact"  class="btn btn--outline">Entrar em Contato</a>
-                    </div>
-
-                    <!-- Estatísticas rápidas -->
-                    <div class="hero__stats" aria-label="Estatísticas">
-                        <div class="stat">
-                            <strong data-target="11">0</strong>
-                            <span>Projetos</span>
-                        </div>
-                        <div class="stat-divider" aria-hidden="true"></div>
-                        <div class="stat">
-                            <strong data-target="4">0</strong>
-                            <span>Jogos</span>
-                        </div>
-                        <div class="stat-divider" aria-hidden="true"></div>
-                        <div class="stat">
-                            <strong data-target="13">0</strong>
-                            <span>Tecnologias</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Avatar / imagem de perfil -->
-                <div class="hero__image">
-                    <div class="avatar-wrapper">
-                        <!-- Substitua por sua foto real -->
-                        <img src="assets/images/profile.jpg"
-                             alt="Foto de Gabriel Mendonça"
-                             class="avatar"
-                             onerror="this.style.display='none'">
-                        <!-- Placeholder exibido quando a imagem não carrega -->
-                        <div class="avatar-placeholder" aria-hidden="true">GM</div>
-
-                        <!-- Badges de tecnologia flutuantes -->
-                        <span class="badge badge--html" aria-hidden="true">HTML</span>
-                        <span class="badge badge--css"  aria-hidden="true">CSS</span>
-                        <span class="badge badge--js"   aria-hidden="true">JS</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Indicador de scroll -->
-            <a href="#about" class="scroll-indicator" aria-label="Ir para seção Sobre">
-                <div class="scroll-indicator__wheel" aria-hidden="true"></div>
-            </a>
-        </section>
-
-
-        <!-- ========== 2. SOBRE ========== -->
-        <section id="about" class="section" aria-labelledby="about-title">
-            <div class="container">
-
-                <!-- Cabeçalho da seção -->
-                <div class="section-header reveal">
-                    <span class="section-label">Sobre mim</span>
-                    <h2 class="section-title" id="about-title">
-                        Conhecendo um pouco <span class="text-gradient">mais</span>
-                    </h2>
-                    <p class="section-subtitle">Minha trajetória, interesses e habilidades técnicas.</p>
-                </div>
-
-                <!-- Bio + Reconhecimentos -->
-                <div class="about__grid">
-
-                    <!-- Texto de apresentação -->
-                    <div class="about__bio reveal">
-                        <h3>Quem sou eu?</h3>
-                        <p>
-                            Sou estudante de <strong>Engenharia de Software</strong>, apaixonado por
-                            desenvolvimento web e pela criação de soluções que unem tecnologia, design e
-                            experiência do usuário. Estou sempre em busca de aprender novas tecnologias e
-                            transformar ideias em projetos que gerem impacto real.
-                        </p>
-                        <p>
-                            No meu portfólio você encontrará trabalhos que vão desde aplicações web e
-                            interfaces interativas até integrações com APIs, análises de dados e experimentos
-                            voltados para inovação. Cada projeto representa uma etapa da minha evolução como
-                            desenvolvedor e do meu compromisso com a melhoria contínua.
-                        </p>
-
-                        <!-- Tags de interesse -->
-                        <div class="about__interests">
-                            <span class="interest-tag">🌐 Web Development</span>
-                            <span class="interest-tag">🎨 UI/UX Design</span>
-                            <span class="interest-tag">⚙️ APIs &amp; Backend</span>
-                            <span class="interest-tag">🎮 Game Dev</span>
-                            <span class="interest-tag">📊 Visualização de Dados</span>
-                        </div>
-                    </div>
-
-                    <!-- Reconhecimentos -->
-                    <div class="about__recognitions reveal">
-                        <h3>Reconhecimentos e Conquistas</h3>
-                        <div class="recognition-list">
-                            <div class="recognition-item">
-                                <h4>Global Solution – Projeto de Agricultura Familiar</h4>
-                                <p>
-                                    Em parceria com minha equipe, desenvolvi uma solução tecnológica voltada para apoiar
-                                    a agricultura familiar, buscando contribuir para desafios reais do setor. O projeto foi
-                                    reconhecido como o melhor trabalho entre todas as turmas participantes da Global Solution,
-                                    destacando sua relevância, inovação e potencial de impacto.
-                                </p>
-                            </div>
-                            <div class="recognition-item">
-                                <h4>Prêmio NEXT FIAP</h4>
-                                <p>
-                                    Também participei de um projeto que conquistou o 3º lugar no Prêmio NEXT FIAP, uma das
-                                    principais competições acadêmicas da instituição, que reúne e avalia os melhores projetos
-                                    desenvolvidos por alunos de diferentes cursos.
-                                </p>
-                            </div>
-                            <div class="recognition-item">
-                                <h4>Mérito Acadêmico</h4>
-                                <p>
-                                    Fui contemplado com a Bolsa Mérito Acadêmico em reconhecimento ao meu desempenho e
-                                    excelência acadêmica ao longo da graduação.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Barras de habilidade -->
-                    <div class="about__skills reveal">
-                        <h3>Habilidades Técnicas</h3>
-                        <div class="skills-list">
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>HTML5</span><span>92%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="HTML5 92%">
-                                    <div class="skill-bar__fill" style="--level: 92%"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>CSS3 / Responsividade</span><span>88%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="CSS3 88%">
-                                    <div class="skill-bar__fill" style="--level: 88%"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>JavaScript</span><span>80%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript 80%">
-                                    <div class="skill-bar__fill" style="--level: 80%"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>Git &amp; GitHub</span><span>75%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Git 75%">
-                                    <div class="skill-bar__fill" style="--level: 75%"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>React</span><span>65%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="React 65%">
-                                    <div class="skill-bar__fill" style="--level: 65%"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>Node.js / APIs REST</span><span>60%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Node.js 60%">
-                                    <div class="skill-bar__fill" style="--level: 60%"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>Python</span><span>50%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Python 50%">
-                                    <div class="skill-bar__fill" style="--level: 50%"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>C# / .NET</span><span>55%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="C# e .NET 55%">
-                                    <div class="skill-bar__fill" style="--level: 55%"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>AutoCAD</span><span>45%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="AutoCAD 45%">
-                                    <div class="skill-bar__fill" style="--level: 45%"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>Desenho Técnico</span><span>35%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-label="Desenho Técnico 35%">
-                                    <div class="skill-bar__fill" style="--level: 35%"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>Modelagem 3D</span><span>68%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Modelagem 3D 68%">
-                                    <div class="skill-bar__fill" style="--level: 68%"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item">
-                                <div class="skill-item__header">
-                                    <span>Unreal Engine 5</span><span>70%</span>
-                                </div>
-                                <div class="skill-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Unreal Engine 5 70%">
-                                    <div class="skill-bar__fill" style="--level: 70%"></div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Stack de tecnologias (chips) -->
-                <div class="tech-stack reveal">
-                    <h3>Tecnologias</h3>
-                    <div class="tech-chips" role="list" aria-label="Tecnologias que uso">
-                        <span class="chip chip--mastered" role="listitem">HTML5</span>
-                        <span class="chip chip--mastered" role="listitem">CSS3</span>
-                        <span class="chip chip--mastered" role="listitem">JavaScript</span>
-                        <span class="chip chip--mastered" role="listitem">Git</span>
-                        <span class="chip chip--mastered" role="listitem">Figma</span>
-                        <span class="chip chip--learning" role="listitem">React</span>
-                        <span class="chip chip--learning" role="listitem">TypeScript</span>
-                        <span class="chip chip--learning" role="listitem">Node.js</span>
-                        <span class="chip chip--learning" role="listitem">Next.js</span>
-                        <span class="chip chip--learning" role="listitem">Python</span>
-                        <span class="chip chip--learning" role="listitem">C# / .NET</span>
-                        <span class="chip chip--learning" role="listitem">Tailwind CSS</span>
-                        <span class="chip chip--learning" role="listitem">SQL</span>
-                    </div>
-                    <div class="chip-legend" aria-label="Legenda">
-                        <span class="chip chip--mastered chip--sm">Dominando</span>
-                        <span class="chip chip--learning chip--sm">Aprendendo</span>
-                    </div>
-                </div>
+        <!-- ================= HERO ================= -->
+        <section id="home" class="hero" data-i18n-attr="aria-label:hero.label" aria-label="Apresentação">
+            <div class="hero__top">
+                <h1 class="hero__title">
+                    <span class="line"><span class="line__inner">Gabriel</span></span>
+                    <span class="line"><span class="line__inner">Mendonça<span class="accent">.</span></span></span>
+                </h1>
 
             </div>
-        </section>
 
-
-        <!-- ========== 3. PROJETOS ========== -->
-        <section id="projects" class="section section--alt" aria-labelledby="projects-title">
-            <div class="container">
-
-                <div class="section-header reveal">
-                    <span class="section-label">Portfólio</span>
-                    <h2 class="section-title" id="projects-title">
-                        Projetos em <span class="text-gradient">Destaque</span>
-                    </h2>
-                    <p class="section-subtitle">Filtre por categoria para encontrar o que procura.</p>
-                </div>
-
-                <!-- Botões de filtro -->
-                <div class="filter-bar reveal" role="group" aria-label="Filtrar projetos por categoria">
-                    <button class="filter-btn active" data-filter="all">Todos</button>
-                    <button class="filter-btn" data-filter="web-design">Web Design</button>
-                    <button class="filter-btn" data-filter="app">Aplicações Web</button>
-                    <button class="filter-btn" data-filter="api">APIs</button>
-                    <button class="filter-btn" data-filter="backend">Backend</button>
-                    <button class="filter-btn" data-filter="dashboard">Dashboards</button>
-                    <button class="filter-btn" data-filter="data-analysis">Análise de Dados</button>
-                    <button class="filter-btn" data-filter="cad">AutoCAD</button>
-                    <!-- <button class="filter-btn" data-filter="experiment">Experimental</button> -->
-                </div>
-
-                <!-- Grade de projetos -->
-                <div class="projects-grid" id="projectsGrid">
-
-                    <!-- Projeto 1 — Web Design -->
-                    <article class="project-card reveal" data-category="web-design">
-                        <div class="project-card__cover">
-                            <img src="assets/images/project1.jpg" alt="Casa Aurora" class="project-card__img" loading="lazy"
-                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                            <div class="project-card__cover-fallback">
-                                <span>01</span><p>Casa Aurora</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="https://jefbiel.github.io/casa-aurora/casa-aurora/" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">↗ Demo</a>
-                                <a href="https://github.com/jefbiel/casa-aurora.git" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">⌥ GitHub</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">web-design</span></div>
-                            <h3 class="project-card__title">Casa Aurora</h3>
-                            <p class="project-card__desc">Site responsivo de um restaurante fictício, com foco em hierarquia visual, apresentação do cardápio e experiência mobile.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                                <span class="tech-pill">JavaScript</span>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- Projeto 2 — Aplicação Web (E-commerce FIAP / Ancora) -->
-                    <article class="project-card reveal" data-category="app">
-                        <div class="project-card__cover">
-                            <div class="project-card__cover-fallback" style="display:flex">
-                                <span>02</span><p>E-commerce</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="https://algo-front-kohl.vercel.app/" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">↗ Demo</a>
-                                <a href="https://github.com/Gustavo-b017/algo-front" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">⌥ GitHub</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">app</span></div>
-                            <h3 class="project-card__title">E-commerce de Peças Automotivas</h3>
-                            <p class="project-card__desc">Plataforma de compra online desenvolvida em parceria com a empresa Ancora na FIAP — catálogo dinâmico com filtro em cascata via API. <strong>Top 3</strong> na feira de tecnologia NEXT da FIAP 2025.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">React.js</span>
-                                <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">SCSS</span>
-                                <span class="tech-pill">API REST</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Projeto 3 — Aplicação Web -->
-                    <article class="project-card reveal" data-category="app">
-                        <div class="project-card__cover">
-                            <div class="project-card__cover-fallback" style="display:flex">
-                                <span>03</span><p>NEWCARE</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="https://mobile-sprint4.vercel.app/" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">↗ Demo</a>
-                                <a href="https://github.com/jefbiel/Mobile_Sprint4.git" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">⌥ GitHub</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">app</span></div>
-                            <h3 class="project-card__title">NEWCARE QUE</h3>
-                            <p class="project-card__desc">Versão web do aplicativo NEWCARE QUE, com interface responsiva e fluxo adaptado para navegação no navegador.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">Web App</span>
-                                <span class="tech-pill">Responsive UI</span>
-                                <span class="tech-pill">JavaScript</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!--
-                    <article class="project-card reveal" data-category="web-design">
-                        <div class="project-card__cover">
-                            <div class="project-card__cover-fallback" style="display:flex">
-                                <span>04</span><p>Landing</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="#" class="btn btn--sm btn--glass">↗ Preview</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">web-design</span></div>
-                            <h3 class="project-card__title">Product Landing Page</h3>
-                            <p class="project-card__desc">Landing page de alta conversão com storytelling visual e CTA estratégico. Desenvolvida com foco em UX.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal" data-category="api">
-                        <div class="project-card__cover">
-                            <div class="project-card__cover-fallback" style="display:flex">
-                                <span>05</span><p>Weather App</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="#" class="btn btn--sm btn--glass">↗ Demo</a>
-                                <a href="#" class="btn btn--sm btn--glass">⌥ GitHub</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">api</span></div>
-                            <h3 class="project-card__title">Weather App</h3>
-                            <p class="project-card__desc">Previsão do tempo em tempo real consumindo a <strong>OpenWeather API</strong>. Exibe temperatura, umidade e condições climáticas.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">OpenWeather API</span>
-                                <span class="tech-pill">CSS</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal" data-category="app">
-                        <div class="project-card__cover">
-                            <div class="project-card__cover-fallback" style="display:flex">
-                                <span>06</span><p>Task Manager</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="#" class="btn btn--sm btn--glass">↗ Demo</a>
-                                <a href="#" class="btn btn--sm btn--glass">⌥ GitHub</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">app</span></div>
-                            <h3 class="project-card__title">Task Manager</h3>
-                            <p class="project-card__desc">Gerenciador de tarefas com LocalStorage, filtros por status e animações suaves. Interface responsiva para produtividade.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">LocalStorage</span>
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                            </div>
-                        </div>
-                    </article>
-                    -->
-
-
-                    <!-- Projeto 4 — Backend -->
-                    <article class="project-card reveal" data-category="backend">
-                        <div class="project-card__cover">
-                            <div class="project-card__cover-fallback" style="display:flex">
-                                <span>04</span><p>Cadastro C#</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="https://github.com/jefbiel/cp2_C.git" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">⌥ GitHub</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">backend</span></div>
-                            <h3 class="project-card__title">POO em C#</h3>
-                            <p class="project-card__desc">Projeto individual sobre Programação Orientada a Objetos em C#, abordando encapsulamento, herança, polimorfismo e abstração, com exercícios práticos de classes, sobrecarga, sobrescrita e hierarquia de veículos.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">C#</span>
-                                <span class="tech-pill">POO</span>
-                                <span class="tech-pill">Herança</span>
-                                <span class="tech-pill">Polimorfismo</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Projeto 5 — Backend -->
-                    <article class="project-card reveal" data-category="backend">
-                        <div class="project-card__cover">
-                            <div class="project-card__cover-fallback" style="display:flex">
-                                <span>05</span><p>Cadastro C#</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="https://github.com/jefbiel/Fiap-devC.1" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">⌥ GitHub</a>
-                                <a href="https://github.com/jefbiel/Fiap-devC.1/blob/main/telaSistemaDeCadastro.png" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">🖼 Imagem</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">backend</span></div>
-                            <h3 class="project-card__title">Sistema Genérico de Cadastros em C#</h3>
-                            <p class="project-card__desc">Sistema simples de cadastro genérico para cadastrar, listar e buscar informações, utilizando List, Dictionary, métodos, classes, genéricos, estruturas de repetição e menu interativo.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">C#</span>
-                                <span class="tech-pill">Generics</span>
-                                <span class="tech-pill">List</span>
-                                <span class="tech-pill">Dictionary</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Projeto 6 — Explorador de Livros -->
-                    <article class="project-card reveal" data-category="api app">
-                        <div class="project-card__cover">
-                            <img src="assets/images/project-livros.jpg" alt="Explorador de Livros" class="project-card__img" loading="lazy"
-                                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                            <div class="project-card__cover-fallback" style="display:flex">
-                                <span>06</span><p>Livros</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="https://site-de-livros-swart.vercel.app/" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">↗ Demo</a>
-                                <a href="https://github.com/jefbiel/site-de-livros.git" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">⌥ GitHub</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">app</span></div>
-                            <h3 class="project-card__title">Explorador de Livros</h3>
-                            <p class="project-card__desc">Aplicação web para pesquisar, filtrar e favoritar livros usando a <strong>API Google Books</strong>. Busca inteligente, filtros por idioma/gênero e design responsivo.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                                <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">API Google Books</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Projeto 7 — Análise de Dados -->
-                    <article class="project-card reveal" data-category="data-analysis">
-                        <div class="project-card__cover">
-                            <div class="project-card__cover-fallback" style="display:flex">
-                                <span>07</span><p>Data Analysis</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="https://superstorecharts-mrci4opfmfjlfoqxawuvvr.streamlit.app" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">↗ Demo</a>
-                                <a href="https://github.com/jefbiel/SuperStoreCharts.git" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">⌥ GitHub</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">data-analysis</span></div>
-                            <h3 class="project-card__title">SuperStoreCharts</h3>
-                            <p class="project-card__desc">Projeto de análise de dados com visualizações para explorar padrões, resultados e insights a partir de informações de vendas.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">Data Analysis</span>
-                                <span class="tech-pill">Visualização de Dados</span>
-                                <span class="tech-pill">Charts</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Projeto 8 — Aplicação Web -->
-                    <article class="project-card reveal" data-category="app">
-                        <div class="project-card__cover">
-                            <div class="project-card__cover-fallback" style="display:flex">
-                                <span>08</span><p>Cultiva</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="https://github.com/jefbiel/cultiva.git" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">⌥ GitHub</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">app</span></div>
-                            <h3 class="project-card__title">Cultiva</h3>
-                            <p class="project-card__desc">Aplicativo voltado ao auxílio e monitoramento de plantações com foco na agricultura familiar, apoiando o acompanhamento do cultivo e da produção.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">Web App</span>
-                                <span class="tech-pill">Agricultura Familiar</span>
-                                <span class="tech-pill">Monitoramento</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Projeto 9 — AutoCAD -->
-                    <article class="project-card reveal" data-category="cad">
-                        <div class="project-card__cover">
-                            <div class="project-card__cover-fallback" style="display:flex">
-                                <span>09</span><p>Braço Mecânico</p>
-                            </div>
-                            <div class="project-card__overlay">
-                                <a href="https://github.com/jefbiel/ProjecoesAutoCad/tree/main" target="_blank" rel="noreferrer" class="btn btn--sm btn--glass">⌥ GitHub</a>
-                            </div>
-                        </div>
-                        <div class="project-card__body">
-                            <div class="project-card__tags"><span class="tag">cad</span></div>
-                            <h3 class="project-card__title">Braço Mecânico em AutoCAD</h3>
-                            <p class="project-card__desc">Projeto de modelagem de um braço mecânico em AutoCAD, com vista em corte, documentação técnica e arquivos preparados para fabricação por corte a laser.</p>
-                            <div class="project-card__techs">
-                                <span class="tech-pill">AutoCAD</span>
-                                <span class="tech-pill">Modelagem 3D</span>
-                                <span class="tech-pill">Desenho Técnico</span>
-                                <span class="tech-pill">Corte a Laser</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    
-
-                </div><!-- /projects-grid -->
-            </div>
-        </section>
-
-
-        <!-- ========== 4. JOGOS ========== -->
-        <!--
-        <section id="games" class="section" aria-labelledby="games-title">
-            <div class="container">
-
-                <div class="section-header reveal">
-                    <span class="section-label">Game Dev</span>
-                    <h2 class="section-title" id="games-title">
-                        Jogos <span class="text-gradient">Desenvolvidos</span>
-                    </h2>
-                    <p class="section-subtitle">Projetos de desenvolvimento de jogos com demonstrações em vídeo.</p>
-                </div>
-
-                <div class="games-grid">
-
-                    <article class="game-card reveal">
-                        <div class="game-card__video">
-                            <iframe
-                                src="https://www.youtube.com/embed/VIDEO_ID_JOGO1"
-                                title="Demonstração do Jogo 1"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen
-                                loading="lazy">
-                            </iframe>
-                        </div>
-                        <div class="game-card__body">
-                            <h3 class="game-card__title">Jogo 1 — Nome do Jogo</h3>
-                            <p class="game-card__desc">
-                                Descreva a mecânica principal, a linguagem utilizada e o que você aprendeu
-                                desenvolvendo este projeto.
-                            </p>
-                            <div class="game-card__techs">
-                                <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">Canvas API</span>
-                            </div>
-                            <div class="game-card__actions">
-                                <a href="#" target="_blank" rel="noreferrer" class="btn btn--primary btn--sm">🎮 Jogar</a>
-                                <a href="#" target="_blank" rel="noreferrer" class="btn btn--outline btn--sm">⌥ GitHub</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="game-card reveal">
-                        <div class="game-card__video">
-                            <iframe
-                                src="https://www.youtube.com/embed/VIDEO_ID_JOGO2"
-                                title="Demonstração do Jogo 2"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen
-                                loading="lazy">
-                            </iframe>
-                        </div>
-                        <div class="game-card__body">
-                            <h3 class="game-card__title">Jogo 2 — Nome do Jogo</h3>
-                            <p class="game-card__desc">
-                                Descreva o segundo jogo: contexto de criação, tecnologias usadas e os
-                                aprendizados obtidos durante o desenvolvimento.
-                            </p>
-                            <div class="game-card__techs">
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                                <span class="tech-pill">JavaScript</span>
-                            </div>
-                            <div class="game-card__actions">
-                                <a href="#" target="_blank" rel="noreferrer" class="btn btn--primary btn--sm">🎮 Jogar</a>
-                                <a href="#" target="_blank" rel="noreferrer" class="btn btn--outline btn--sm">⌥ GitHub</a>
-                            </div>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-        -->
-
-
-        <!-- ========== 5. DOCUMENTOS E ESTUDOS ========== -->
-        <section id="documents" class="section section--alt" aria-labelledby="docs-title">
-            <div class="container">
-
-                <div class="section-header reveal">
-                    <span class="section-label">Estudos</span>
-                    <h2 class="section-title" id="docs-title">
-                        Documentos e <span class="text-gradient">Análises</span>
-                    </h2>
-                    <p class="section-subtitle">Materiais acadêmicos, análises técnicas e documentações produzidas durante os estudos.</p>
-                </div>
-
-                <div class="docs-grid">
-
-                    <!-- Documento 1 -->
-                    <article class="doc-card reveal">
-                        <div class="doc-card__icon" aria-hidden="true"></div>
-                        <div class="doc-card__body">
-                            <span class="doc-card__type">Análise Técnica</span>
-                            <h3 class="doc-card__title">Global Solution - DataScience and Statistical Computing</h3>
-                            <p class="doc-card__desc">Estudo sobre crescimento e análise estatística da produção de energia no Brasil, desenvolvido com técnicas de DataScience e computação estatística.</p>
-                            <div class="doc-card__meta">
-                                <span>📅 2025</span>
-                                <span>📖 Data Science</span>
-                            </div>
-                            <a href="https://github.com/jefbiel/documentos/blob/main/AnalisesEstatisticas/Global%20Solution%20-%20DataScience%20and%20Statistical%20Computing.pdf" target="_blank" rel="noreferrer" class="btn btn--outline btn--sm">⬇ Ver no GitHub</a>
-                        </div>
-                    </article>
-
-                    <!-- Documento 2 -->
-                    <article class="doc-card reveal">
-                        <div class="doc-card__icon" aria-hidden="true">📊</div>
-                        <div class="doc-card__body">
-                            <span class="doc-card__type">Análise Estatística</span>
-                            <h3 class="doc-card__title">Dispersão</h3>
-                            <p class="doc-card__desc">Análise aprofundada sobre medidas de dispersão e variabilidade em estatística descritiva com aplicações práticas.</p>
-                            <div class="doc-card__meta">
-                                <span>📅 2025</span>
-                                <span>📖 Estatística</span>
-                            </div>
-                            <a href="https://github.com/jefbiel/documentos/blob/main/AnalisesEstatisticas/Dispersa%CC%83o.pdf" target="_blank" rel="noreferrer" class="btn btn--outline btn--sm">⬇ Ver no GitHub</a>
-                        </div>
-                    </article>
-
-                    <!-- Documento 3 -->
-                    <article class="doc-card reveal">
-                        <div class="doc-card__icon" aria-hidden="true">🔥</div>
-                        <div class="doc-card__body">
-                            <span class="doc-card__type">Análise Estatística</span>
-                            <h3 class="doc-card__title">Análise Estatística de Incêndios Florestais</h3>
-                            <p class="doc-card__desc">Análise abrangente de padrões e tendências em incêndios florestais utilizando metodologias estatísticas avançadas e técnicas de Data Science.</p>
-                            <div class="doc-card__meta">
-                                <span>📅 2025</span>
-                                <span>📖 Estatística</span>
-                            </div>
-                            <a href="https://github.com/jefbiel/documentos/blob/main/AnalisesEstatisticas/Ana%CC%81lise%20Estati%CC%81stica%20de%20Ince%CC%82ndios%20Florestais.pdf" target="_blank" rel="noreferrer" class="btn btn--outline btn--sm">⬇ Ver no GitHub</a>
-                        </div>
-                    </article>
-
-                    <!-- Documento 4 -->
-                    <article class="doc-card reveal">
-                        <div class="doc-card__icon" aria-hidden="true">🎮</div>
-                        <div class="doc-card__body">
-                            <span class="doc-card__type">Documentação</span>
-                            <h3 class="doc-card__title">AR/VR Hangar</h3>
-                            <p class="doc-card__desc">Documentação técnica do projeto AR/VR Hangar com detalhes de arquitetura, implementação e especificações da experiência 3D.</p>
-                            <div class="doc-card__meta">
-                                <span>📅 2025</span>
-                                <span>📖 Realidade Virtual</span>
-                            </div>
-                            <a href="https://github.com/jefbiel/documentos/blob/main/Modelagem3D/AR_VR_hangarStarWars.pdf" target="_blank" rel="noreferrer" class="btn btn--outline btn--sm">⬇ Ver no GitHub</a>
-                        </div>
-                    </article>
-
-                    <!-- Documento 5 -->
-                    <article class="doc-card reveal">
-                        <div class="doc-card__icon" aria-hidden="true">🛠️</div>
-                        <div class="doc-card__body">
-                            <span class="doc-card__type">Documentação</span>
-                            <h3 class="doc-card__title">CP1 - Modelagem Jeferson Gabriel de Mendonça</h3>
-                            <p class="doc-card__desc">Documentação acadêmica de modelagem e design de projeto desenvolvido como parte do programa educacional.</p>
-                            <div class="doc-card__meta">
-                                <span>📅 2025</span>
-                                <span>📖 Modelagem</span>
-                            </div>
-                            <a href="https://github.com/jefbiel/documentos/blob/main/Modelagem3D/CP1_Jeferson%20Gabriel_de_Mendonc%CC%A7a.pdf" target="_blank" rel="noreferrer" class="btn btn--outline btn--sm">⬇ Ver no GitHub</a>
-                        </div>
-                    </article>
-
-                    <!-- Documento 6 -->
-                    <article class="doc-card reveal">
-                        <div class="doc-card__icon" aria-hidden="true">🧩</div>
-                        <div class="doc-card__body">
-                            <span class="doc-card__type">Documentação</span>
-                            <h3 class="doc-card__title">CP2 - AR/VR Modelling &amp; Simulation</h3>
-                            <p class="doc-card__desc">Trabalho de modelagem 3D e simulação em realidade aumentada/virtual desenvolvido para a disciplina de Modelagem 3D.</p>
-                            <div class="doc-card__meta">
-                                <span>📅 2025</span>
-                                <span>📖 Modelagem</span>
-                            </div>
-                            <a href="https://github.com/jefbiel/documentos/blob/main/Modelagem3D/CP%202%20-%20AR%20_%20VR%20Modelling%20%26%20Simulation.pdf" target="_blank" rel="noreferrer" class="btn btn--outline btn--sm">⬇ Ver no GitHub</a>
-                        </div>
-                    </article>
-
-                </div><!-- /docs-grid -->
-            </div>
-        </section>
-
-
-        <!-- ========== 6. VÍDEOS ========== -->
-        <section id="videos" class="section" aria-labelledby="videos-title">
-            <div class="container">
-
-                <div class="section-header reveal">
-                    <span class="section-label">Conteúdo</span>
-                    <h2 class="section-title" id="videos-title">
-                        Vídeos e <span class="text-gradient">Demonstrações</span>
-                    </h2>
-                    <p class="section-subtitle">Explicações, tutoriais e demonstrações dos projetos no YouTube.</p>
-                </div>
-
-                <!-- Filtro de vídeos -->
-                <div class="filter-bar reveal" role="group" aria-label="Filtrar vídeos por categoria">
-                    <button class="filter-btn active" data-video-filter="all">Todos</button>
-                    <button class="filter-btn" data-video-filter="project">Projetos</button>
-                    <button class="filter-btn" data-video-filter="tutorial">Tutoriais</button>
-                    <button class="filter-btn" data-video-filter="study">Estudos</button>
-                </div>
-
-                <div class="videos-grid" id="videosGrid">
-
-                    <!-- Vídeo 1 — Projeto -->
-                    <article class="video-card reveal" data-video-category="project">
-                        <div class="video-card__embed">
-                            <iframe src="https://www.youtube.com/embed/OfKhWtjddNM"
-                                    title="Hangar Star Wars na Unreal Engine 5"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowfullscreen loading="lazy">
-                            </iframe>
-                        </div>
-                        <div class="video-card__body">
-                            <span class="video-card__category">Projeto</span>
-                            <h3 class="video-card__title">Checkpoint UE5: Hangar Star Wars</h3>
-                            <p class="video-card__desc">Vídeo demonstrando o player caminhando pela cena 3D, com colisões, iluminação e interação criada com Blueprints na Unreal Engine 5.</p>
-                        </div>
-                    </article>
-
-                    <!-- Vídeo 2 — Projeto (Loja de Autopeças UE5) -->
-                    <article class="video-card reveal" data-video-category="project">
-                        <div class="video-card__embed">
-                            <iframe src="https://www.youtube.com/embed/3dZJRWxZfA0"
-                                    title="Loja de Autopeças — Cena 3D Unreal Engine 5"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowfullscreen loading="lazy">
-                            </iframe>
-                        </div>
-                        <div class="video-card__body">
-                            <span class="video-card__category">Projeto</span>
-                            <h3 class="video-card__title">Checkpoint UE5: Loja de Autopeças</h3>
-                            <p class="video-card__desc">Tour pela cena 3D completa com objetos modelados, texturas aplicadas, composição de cenário e acabamentos em paredes, piso e teto.</p>
-                        </div>
-                    </article>
-
-                    <!-- Vídeo 3 — Projeto (Pitch Nautilus Dynamics) -->
-                    <article class="video-card reveal" data-video-category="project">
-                        <div class="video-card__embed">
-                            <iframe src="https://www.youtube.com/embed/rYKECw5n5cg"
-                                    title="Pitch Nautilus Dynamics"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowfullscreen loading="lazy">
-                            </iframe>
-                        </div>
-                        <div class="video-card__body">
-                            <span class="video-card__category">Projeto</span>
-                            <h3 class="video-card__title">Pitch Nautilus Dynamics</h3>
-                            <p class="video-card__desc">Projeto acadêmico realizado em parceria com o Instituto Oceanográfico - USP e a Oceans 20. Este pitch representa uma proposta simulada para solução da limpeza dos oceanos.</p>
-                        </div>
-                    </article>
-
-                    <!-- Vídeo 4 — Projeto -->
-                    <article class="video-card reveal" data-video-category="project">
-                        <div class="video-card__embed">
-                            <iframe src="https://www.youtube.com/embed/yYxT6P-cikA"
-                                    title="Cultiva"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowfullscreen loading="lazy">
-                            </iframe>
-                        </div>
-                        <div class="video-card__body">
-                            <span class="video-card__category">Projeto</span>
-                            <h3 class="video-card__title">Cultiva</h3>
-                            <p class="video-card__desc">App focado no auxílio e monitoramento de plantações voltadas para a agricultura familiar, com apoio ao acompanhamento do cultivo e da produção.</p>
-                        </div>
-                    </article>
-
-                </div><!-- /videos-grid -->
-            </div>
-        </section>
-
-
-        <!-- ========== 7. CONTATO ========== -->
-        <section id="contact" class="section section--alt" aria-labelledby="contact-title">
-            <div class="container">
-
-                <div class="section-header reveal">
-                    <span class="section-label">Contato</span>
-                    <h2 class="section-title" id="contact-title">
-                        Vamos construir <span class="text-gradient">juntos</span>
-                    </h2>
-                    <p class="section-subtitle">Estou aberto a oportunidades, projetos colaborativos e boa conversa sobre tecnologia.</p>
-                </div>
-
-                <div class="contact__layout">
-
-                    <!-- Redes sociais -->
-                    <div class="contact__info reveal">
-                        <h3>Me encontre nas redes</h3>
-                        <div class="social-links">
-
-                            <a href="https://github.com/jefbiel/" target="_blank" rel="noreferrer" class="social-link">
-                                <div class="social-link__icon">
-                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                                    </svg>
-                                </div>
-                                <div class="social-link__text">
-                                    <strong>GitHub</strong>
-                                    <span>github.com/jefbiel</span>
-                                </div>
-                            </a>
-
-                            <a href="https://www.linkedin.com/in/gabrieldemendonca" target="_blank" rel="noreferrer" class="social-link">
-                                <div class="social-link__icon">
-                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                                    </svg>
-                                </div>
-                                <div class="social-link__text">
-                                    <strong>LinkedIn</strong>
-                                    <span>linkedin.com/in/gabrieldemendonca</span>
-                                </div>
-                            </a>
-
-                            <a href="mailto:gabriel221104@gmail.com" class="social-link">
-                                <div class="social-link__icon">
-                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                                    </svg>
-                                </div>
-                                <div class="social-link__text">
-                                    <strong>E-mail</strong>
-                                    <span>gabriel221104@gmail.com</span>
-                                </div>
-                            </a>
-
-                        </div>
-                    </div>
-
+            <div class="hero__bottom">
+                <p class="hero__lead fade-up" data-i18n="hero.lead">
+                    Estudante de Engenharia de Software. Construo apps web e mobile, integro APIs,
+                    IoT e IA — e transformo ideias em projetos premiados.
+                </p>
+                <div class="hero__ctas fade-up">
+                    <a href="#projetos" class="btn btn--solid" data-magnetic>
+                        <span data-i18n="hero.ctaProjects">Ver projetos</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                    </a>
+                    <a href="#contato" class="btn btn--ghost" data-magnetic><span data-i18n="hero.ctaContact">Contato</span></a>
                 </div>
             </div>
         </section>
 
-    </main>
-
-    <!-- ================================================
-         RODAPÉ
-    ================================================ -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer__content">
-                <div class="footer__brand">
-                    <a href="#home" class="nav__logo">GM<span class="nav__logo-dot">.</span></a>
-                    <p>Portfólio de Gabriel Mendonça<br>Estudante de Engenharia de Software</p>
-                </div>
-                <nav class="footer__nav" aria-label="Navegação do rodapé">
-                    <a href="#home">Início</a>
-                    <a href="#about">Sobre</a>
-                    <a href="#projects">Projetos</a>
-                    <a href="#games">Jogos</a>
-                    <a href="#documents">Estudos</a>
-                    <a href="#videos">Vídeos</a>
-                    <a href="#contact">Contato</a>
-                </nav>
-            </div>
-            <div class="footer__bottom">
-                <p>© <span id="year"></span> Gabriel Mendonça — Feito com código e café ☕</p>
+        <!-- Faixa com a stack -->
+        <div class="marquee" data-i18n-attr="aria-label:marquee.label" aria-label="Tecnologias">
+            <div class="marquee__track">
+                <ul class="marquee__group">
+                    <li>TypeScript</li><li>React</li><li>React Native</li><li>Expo</li><li>Next.js</li><li>Node.js</li>
+                    <li>Python</li><li>OpenCV</li><li>C# / .NET</li><li>SQL</li><li>Power BI</li><li>Unreal Engine 5</li><li>AutoCAD</li>
+                </ul>
+                <ul class="marquee__group" aria-hidden="true">
+                    <li>TypeScript</li><li>React</li><li>React Native</li><li>Expo</li><li>Next.js</li><li>Node.js</li>
+                    <li>Python</li><li>OpenCV</li><li>C# / .NET</li><li>SQL</li><li>Power BI</li><li>Unreal Engine 5</li><li>AutoCAD</li>
+                </ul>
             </div>
         </div>
+
+        <!-- ================= SOBRE ================= -->
+        <section id="sobre" class="section" aria-labelledby="sobre-title">
+            <div class="section__head" data-reveal>
+                <span class="section__index">(01)</span>
+                <h2 class="section__title" id="sobre-title" data-i18n="about.title">Sobre</h2>
+            </div>
+
+            <div class="about-intro">
+                <figure class="about-photo" id="heroPhoto" data-reveal>
+                    <img src="assets/images/profile.jpg" data-i18n-attr="alt:hero.photoAlt" alt="Foto de Gabriel Mendonça" width="825" height="1100" loading="lazy">
+                    <figcaption class="about-photo__empty"><span data-i18n="hero.photoEmpty">Sua foto</span><small>assets/images/profile.jpg</small></figcaption>
+                </figure>
+                <p class="statement" data-scrub data-i18n="about.statement">
+                    Sou estudante de Engenharia de Software e gosto de unir tecnologia, design e experiência
+                    do usuário. Do mapa acessível ao sensor no campo de morangos, cada projeto é uma etapa da
+                    minha evolução como desenvolvedor.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-col" data-reveal>
+                    <h3 class="label">Front-end &amp; Mobile</h3>
+                    <ul class="plain-list">
+                        <li>React · Next.js · TypeScript</li>
+                        <li>React Native · Expo</li>
+                        <li>HTML · CSS · Tailwind</li>
+                        <li data-i18n="about.e2e">Testes E2E com Maestro</li>
+                    </ul>
+                </div>
+                <div class="about-col" data-reveal>
+                    <h3 class="label" data-i18n="about.backTitle">Back-end &amp; Dados</h3>
+                    <ul class="plain-list">
+                        <li>Node.js · APIs REST</li>
+                        <li>C# / .NET · SQL</li>
+                        <li>Python · OpenCV · dlib</li>
+                        <li data-i18n="about.stats">Power BI · Estatística</li>
+                    </ul>
+                </div>
+                <div class="about-col" data-reveal>
+                    <h3 class="label">3D &amp; Games</h3>
+                    <ul class="plain-list">
+                        <li>Unreal Engine 5 · Blueprints</li>
+                        <li data-i18n="about.modeling">Modelagem 3D · AR/VR</li>
+                        <li data-i18n="about.cad">AutoCAD · Desenho técnico</li>
+                    </ul>
+                </div>
+                <div class="about-col" data-reveal>
+                    <h3 class="label" data-i18n="about.eduTitle">Formação complementar</h3>
+                    <ul class="plain-list">
+                        <li>Bootcamp Power BI — Santander Open Academy</li>
+                        <li data-i18n="about.genai">Bootcamp IA Generativa — Santander Open Academy</li>
+                        <li data-i18n="about.unreal">Cursos de Unreal Engine 5</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PRÊMIOS ================= -->
+        <section id="premios" class="section section--tight" aria-labelledby="premios-title">
+            <div class="section__head" data-reveal>
+                <span class="section__index">(02)</span>
+                <h2 class="section__title" id="premios-title" data-i18n="awards.title">Reconhecimentos</h2>
+            </div>
+
+            <ol class="awards">
+                <li class="award" data-reveal>
+                    <span class="award__place accent">1º</span>
+                    <div class="award__body">
+                        <span class="award__event" data-i18n="awards.a1.event">FIAP Global Solution · 2º semestre de 2026</span>
+                        <h3 class="award__title"><svg class="award__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h5a3 3 0 0 0 0-6H11a3 3 0 0 1 0-6h3"/><path d="M18 3.5a3 3 0 0 0-3 3c0 2.2 3 5 3 5s3-2.8 3-5a3 3 0 0 0-3-3z"/></svg><span>Caminho Livre</span></h3>
+                        <p data-i18n="awards.a1.desc">Co-criador de uma plataforma de roteamento e geolocalização urbana acessível, alinhada aos ODS 3, 10 e 11 da ONU.</p>
+                        <ul class="award__tags"><li data-i18n="awards.tag.mobility">Mobilidade urbana</li><li data-i18n="awards.tag.access">Acessibilidade</li><li>GraphHopper</li><li>DevSecOps</li></ul>
+                    </div>
+                </li>
+                <li class="award" data-reveal>
+                    <span class="award__place accent">1º</span>
+                    <div class="award__body">
+                        <span class="award__event" data-i18n="awards.a2.event">FIAP Global Solution · 1º semestre de 2026</span>
+                        <h3 class="award__title"><svg class="award__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14C12 10.5 9.5 8 5 8c0 3.5 2.5 6 7 6z"/><path d="M7 21h10"/></svg><span>Cultiva</span></h3>
+                        <p data-i18n="awards.a2.desc">Co-desenvolvedor de uma plataforma mobile com IoT e IA para monitoramento preditivo e irrigação automatizada no cultivo de morangos.</p>
+                        <ul class="award__tags"><li>AgroTech</li><li>IoT</li><li data-i18n="awards.tag.ai">IA</li><li>Mobile</li></ul>
+                    </div>
+                </li>
+                <li class="award" data-reveal>
+                    <span class="award__place">3º</span>
+                    <div class="award__body">
+                        <span class="award__event" data-i18n="awards.a3.event">NEXT FIAP 2025 · equipe G ao Cubo</span>
+                        <h3 class="award__title"><svg class="award__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V12l2-5h10l2 5v4"/><path d="M3 16h18v2H3z"/><path d="M5 12h14"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg><span data-i18n="projects.ecommerce">E-commerce de Autopeças</span></h3>
+                        <p data-i18n="awards.a3.desc">Plataforma de e-commerce de autopeças com consulta por placa para a Rede Âncora.</p>
+                        <ul class="award__tags"><li data-i18n="awards.tag.retail">Varejo automotivo</li><li data-i18n="awards.tag.plate">Consulta por placa</li><li>React</li><li>API REST</li></ul>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ================= PROJETOS (seção escura) ================= -->
+        <section id="projetos" class="section section--dark" data-theme="dark" aria-labelledby="projetos-title">
+            <div class="section__head" data-reveal>
+                <span class="section__index">(03)</span>
+                <h2 class="section__title" id="projetos-title" data-i18n="projects.title">Projetos</h2>
+            </div>
+
+            <div class="filters" role="group" data-i18n-attr="aria-label:filters.label" aria-label="Filtrar projetos" data-reveal>
+                <button class="filter is-active" data-filter="all" aria-pressed="true" data-i18n="filters.all">Todos</button>
+                <button class="filter" data-filter="award" aria-pressed="false" data-i18n="filters.award">Premiados</button>
+                <button class="filter" data-filter="web" aria-pressed="false">Web</button>
+                <button class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
+                <button class="filter" data-filter="data" aria-pressed="false" data-i18n="filters.data">Dados &amp; IA</button>
+                <button class="filter" data-filter="backend" aria-pressed="false">Backend</button>
+                <button class="filter" data-filter="3d" aria-pressed="false">3D &amp; CAD</button>
+            </div>
+
+            <ul class="works" id="works">
+
+                <li class="work" data-cat="award web">
+                    <button class="work__head" aria-expanded="false" aria-controls="w01">
+                        <span class="work__n">01</span>
+                        <span class="work__name">Caminho Livre</span>
+                        <span class="work__meta">GraphHopper · OpenStreetMap · DevSecOps</span>
+                        <span class="work__badge" data-i18n="badges.gs">1º Global Solution</span>
+                        <span class="work__icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="work__body" id="w01"><div class="work__inner">
+                        <p data-i18n="projects.p01">Plataforma de roteamento e geolocalização urbana acessível, alinhada aos ODS 3, 10 e 11 da ONU. Uso de APIs de mapas (GraphHopper / OpenStreetMap) e pipelines DevSecOps. 1º lugar geral na FIAP Global Solution do 2º semestre de 2026.</p>
+                        <div class="work__links"><a href="#video-caminho-livre" class="link-arrow" data-i18n="projects.pitch">Pitch</a><span class="work__soon" data-i18n="projects.soon">Repositório em breve</span></div>
+                    </div></div>
+                </li>
+
+                <li class="work" data-cat="award mobile data">
+                    <button class="work__head" aria-expanded="false" aria-controls="w02">
+                        <span class="work__n">02</span>
+                        <span class="work__name">Cultiva</span>
+                        <span class="work__meta" data-i18n="projects.m02">Mobile · IoT · IA</span>
+                        <span class="work__badge" data-i18n="badges.gs">1º Global Solution</span>
+                        <span class="work__icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="work__body" id="w02"><div class="work__inner">
+                        <p data-i18n="projects.p02">Plataforma mobile com IoT e IA para monitoramento preditivo e irrigação automatizada no cultivo de morangos. 1º lugar geral na FIAP Global Solution do 1º semestre de 2026.</p>
+                        <div class="work__links">
+                            <a href="https://github.com/jefbiel/cultiva" target="_blank" rel="noreferrer" class="link-arrow">GitHub</a>
+                            <a href="#video-cultiva" class="link-arrow" data-i18n="projects.video">Vídeo</a>
+                        </div>
+                    </div></div>
+                </li>
+
+                <li class="work" data-cat="award web">
+                    <button class="work__head" aria-expanded="false" aria-controls="w03">
+                        <span class="work__n">03</span>
+                        <span class="work__name" data-i18n="projects.ecommerce">E-commerce de Autopeças</span>
+                        <span class="work__meta">React · SCSS · API REST</span>
+                        <span class="work__badge" data-i18n="badges.next">3º NEXT FIAP</span>
+                        <span class="work__icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="work__body" id="w03"><div class="work__inner">
+                        <p data-i18n="projects.p03">E-commerce de autopeças com consulta por placa para a Rede Âncora, desenvolvido pela equipe G ao Cubo. Catálogo dinâmico com filtro em cascata via API. 3º lugar no NEXT FIAP 2025.</p>
+                        <div class="work__links">
+                            <a href="https://algo-front-kohl.vercel.app/" target="_blank" rel="noreferrer" class="link-arrow">Demo</a>
+                            <a href="https://github.com/Gustavo-b017/algo-front" target="_blank" rel="noreferrer" class="link-arrow">GitHub</a>
+                        </div>
+                    </div></div>
+                </li>
+
+                <li class="work" data-cat="mobile">
+                    <button class="work__head" aria-expanded="false" aria-controls="w04">
+                        <span class="work__n">04</span>
+                        <span class="work__name">NewCare</span>
+                        <span class="work__meta">React Native · Expo · TypeScript</span>
+                        <span class="work__icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="work__body" id="w04"><div class="work__inner">
+                        <p data-i18n="projects.p04">Aplicativo full-stack de acompanhamento de hábitos, publicado na Vercel, com testes automatizados end-to-end (E2E) feitos em Maestro.</p>
+                        <div class="work__links">
+                            <a href="https://mobile-sprint4.vercel.app/" target="_blank" rel="noreferrer" class="link-arrow">Demo</a>
+                            <a href="https://github.com/jefbiel/Mobile_Sprint4" target="_blank" rel="noreferrer" class="link-arrow">GitHub</a>
+                        </div>
+                    </div></div>
+                </li>
+
+                <li class="work" data-cat="data">
+                    <button class="work__head" aria-expanded="false" aria-controls="w05">
+                        <span class="work__n">05</span>
+                        <span class="work__name" data-i18n="projects.n05">Reconhecimento Facial</span>
+                        <span class="work__meta">Python · OpenCV · dlib</span>
+                        <span class="work__icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="work__body" id="w05"><div class="work__inner">
+                        <p data-i18n="projects.p05">Sistema de reconhecimento facial em tempo real, desenvolvido em Python com OpenCV e dlib.</p>
+                        <div class="work__links"><span class="work__soon" data-i18n="projects.soon">Repositório em breve</span></div>
+                    </div></div>
+                </li>
+
+                <li class="work" data-cat="web">
+                    <button class="work__head" aria-expanded="false" aria-controls="w06">
+                        <span class="work__n">06</span>
+                        <span class="work__name" data-i18n="projects.n06">Explorador de Livros</span>
+                        <span class="work__meta">JavaScript · Google Books API</span>
+                        <span class="work__icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="work__body" id="w06"><div class="work__inner">
+                        <p data-i18n="projects.p06">Aplicação web para pesquisar, filtrar e favoritar livros usando a API Google Books. Busca inteligente, filtros por idioma e gênero e design responsivo.</p>
+                        <div class="work__links">
+                            <a href="https://site-de-livros-swart.vercel.app/" target="_blank" rel="noreferrer" class="link-arrow">Demo</a>
+                            <a href="https://github.com/jefbiel/site-de-livros" target="_blank" rel="noreferrer" class="link-arrow">GitHub</a>
+                        </div>
+                    </div></div>
+                </li>
+
+                <li class="work" data-cat="data">
+                    <button class="work__head" aria-expanded="false" aria-controls="w07">
+                        <span class="work__n">07</span>
+                        <span class="work__name">SuperStoreCharts</span>
+                        <span class="work__meta" data-i18n="projects.m07">Python · Streamlit · Visualização</span>
+                        <span class="work__icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="work__body" id="w07"><div class="work__inner">
+                        <p data-i18n="projects.p07">Análise de dados com visualizações para explorar padrões, resultados e insights a partir de informações de vendas.</p>
+                        <div class="work__links">
+                            <a href="https://superstorecharts-mrci4opfmfjlfoqxawuvvr.streamlit.app" target="_blank" rel="noreferrer" class="link-arrow">Demo</a>
+                            <a href="https://github.com/jefbiel/SuperStoreCharts" target="_blank" rel="noreferrer" class="link-arrow">GitHub</a>
+                        </div>
+                    </div></div>
+                </li>
+
+                <li class="work" data-cat="web">
+                    <button class="work__head" aria-expanded="false" aria-controls="w08">
+                        <span class="work__n">08</span>
+                        <span class="work__name">Casa Aurora</span>
+                        <span class="work__meta">HTML · CSS · JavaScript</span>
+                        <span class="work__icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="work__body" id="w08"><div class="work__inner">
+                        <p data-i18n="projects.p08">Site responsivo de um restaurante fictício, com foco em hierarquia visual, apresentação do cardápio e experiência mobile.</p>
+                        <div class="work__links">
+                            <a href="https://jefbiel.github.io/casa-aurora/casa-aurora/" target="_blank" rel="noreferrer" class="link-arrow">Demo</a>
+                            <a href="https://github.com/jefbiel/casa-aurora" target="_blank" rel="noreferrer" class="link-arrow">GitHub</a>
+                        </div>
+                    </div></div>
+                </li>
+
+                <li class="work" data-cat="3d">
+                    <button class="work__head" aria-expanded="false" aria-controls="w09">
+                        <span class="work__n">09</span>
+                        <span class="work__name" data-i18n="projects.n09">Braço Mecânico</span>
+                        <span class="work__meta" data-i18n="projects.m09">AutoCAD · Modelagem 3D · Corte a laser</span>
+                        <span class="work__icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="work__body" id="w09"><div class="work__inner">
+                        <p data-i18n="projects.p09">Modelagem de um braço mecânico em AutoCAD, com vista em corte, documentação técnica e arquivos preparados para fabricação por corte a laser.</p>
+                        <div class="work__links">
+                            <a href="https://github.com/jefbiel/ProjecoesAutoCad/tree/main" target="_blank" rel="noreferrer" class="link-arrow">GitHub</a>
+                        </div>
+                    </div></div>
+                </li>
+
+                <li class="work" data-cat="backend">
+                    <button class="work__head" aria-expanded="false" aria-controls="w10">
+                        <span class="work__n">10</span>
+                        <span class="work__name" data-i18n="projects.n10">Sistema de Cadastros</span>
+                        <span class="work__meta">C# · Generics · Dictionary</span>
+                        <span class="work__icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="work__body" id="w10"><div class="work__inner">
+                        <p data-i18n="projects.p10">Sistema de cadastro genérico para cadastrar, listar e buscar informações, usando List, Dictionary, classes, genéricos e menu interativo.</p>
+                        <div class="work__links">
+                            <a href="https://github.com/jefbiel/Fiap-devC.1" target="_blank" rel="noreferrer" class="link-arrow">GitHub</a>
+                            <a href="https://github.com/jefbiel/Fiap-devC.1/blob/main/telaSistemaDeCadastro.png" target="_blank" rel="noreferrer" class="link-arrow" data-i18n="projects.image">Imagem</a>
+                        </div>
+                    </div></div>
+                </li>
+
+                <li class="work" data-cat="backend">
+                    <button class="work__head" aria-expanded="false" aria-controls="w11">
+                        <span class="work__n">11</span>
+                        <span class="work__name" data-i18n="projects.n11">POO em C#</span>
+                        <span class="work__meta" data-i18n="projects.m11">C# · Herança · Polimorfismo</span>
+                        <span class="work__icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="work__body" id="w11"><div class="work__inner">
+                        <p data-i18n="projects.p11">Projeto individual sobre Programação Orientada a Objetos em C#: encapsulamento, herança, polimorfismo e abstração, com uma hierarquia de veículos.</p>
+                        <div class="work__links">
+                            <a href="https://github.com/jefbiel/cp2_C" target="_blank" rel="noreferrer" class="link-arrow">GitHub</a>
+                        </div>
+                    </div></div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ================= ESTUDOS ================= -->
+        <section id="estudos" class="section" aria-labelledby="estudos-title">
+            <div class="section__head" data-reveal>
+                <span class="section__index">(04)</span>
+                <h2 class="section__title" id="estudos-title" data-i18n="studies.title">Estudos</h2>
+            </div>
+
+            <ul class="docs">
+                <li data-reveal><a class="doc" href="https://github.com/jefbiel/documentos/blob/main/AnalisesEstatisticas/Global%20Solution%20-%20DataScience%20and%20Statistical%20Computing.pdf" target="_blank" rel="noreferrer">
+                    <span class="doc__type" data-i18n="studies.technical">Análise técnica</span>
+                    <span class="doc__title">Global Solution — Data Science &amp; Statistical Computing</span>
+                    <span class="doc__desc" data-i18n="studies.d1">Crescimento e análise estatística da produção de energia no Brasil.</span>
+                    <span class="doc__arrow" aria-hidden="true">↗</span>
+                </a></li>
+                <li data-reveal><a class="doc" href="https://github.com/jefbiel/documentos/blob/main/AnalisesEstatisticas/Dispersa%CC%83o.pdf" target="_blank" rel="noreferrer">
+                    <span class="doc__type" data-i18n="studies.statistical">Análise estatística</span>
+                    <span class="doc__title" data-i18n="studies.t2">Dispersão</span>
+                    <span class="doc__desc" data-i18n="studies.d2">Medidas de dispersão e variabilidade em estatística descritiva.</span>
+                    <span class="doc__arrow" aria-hidden="true">↗</span>
+                </a></li>
+                <li data-reveal><a class="doc" href="https://github.com/jefbiel/documentos/blob/main/AnalisesEstatisticas/Ana%CC%81lise%20Estati%CC%81stica%20de%20Ince%CC%82ndios%20Florestais.pdf" target="_blank" rel="noreferrer">
+                    <span class="doc__type" data-i18n="studies.statistical">Análise estatística</span>
+                    <span class="doc__title" data-i18n="studies.t3">Incêndios Florestais</span>
+                    <span class="doc__desc" data-i18n="studies.d3">Padrões e tendências em incêndios florestais com Data Science.</span>
+                    <span class="doc__arrow" aria-hidden="true">↗</span>
+                </a></li>
+                <li data-reveal><a class="doc" href="https://github.com/jefbiel/documentos/blob/main/Modelagem3D/AR_VR_hangarStarWars.pdf" target="_blank" rel="noreferrer">
+                    <span class="doc__type" data-i18n="studies.docs">Documentação</span>
+                    <span class="doc__title">AR/VR Hangar</span>
+                    <span class="doc__desc" data-i18n="studies.d4">Arquitetura, implementação e especificações da experiência 3D.</span>
+                    <span class="doc__arrow" aria-hidden="true">↗</span>
+                </a></li>
+                <li data-reveal><a class="doc" href="https://github.com/jefbiel/documentos/blob/main/Modelagem3D/CP1_Jeferson%20Gabriel_de_Mendonc%CC%A7a.pdf" target="_blank" rel="noreferrer">
+                    <span class="doc__type" data-i18n="studies.docs">Documentação</span>
+                    <span class="doc__title" data-i18n="studies.t5">CP1 — Modelagem</span>
+                    <span class="doc__desc" data-i18n="studies.d5">Modelagem e design de projeto acadêmico.</span>
+                    <span class="doc__arrow" aria-hidden="true">↗</span>
+                </a></li>
+                <li data-reveal><a class="doc" href="https://github.com/jefbiel/documentos/blob/main/Modelagem3D/CP%202%20-%20AR%20_%20VR%20Modelling%20%26%20Simulation.pdf" target="_blank" rel="noreferrer">
+                    <span class="doc__type" data-i18n="studies.docs">Documentação</span>
+                    <span class="doc__title">CP2 — AR/VR Modelling &amp; Simulation</span>
+                    <span class="doc__desc" data-i18n="studies.d6">Modelagem 3D e simulação em realidade aumentada e virtual.</span>
+                    <span class="doc__arrow" aria-hidden="true">↗</span>
+                </a></li>
+            </ul>
+        </section>
+
+        <!-- ================= VÍDEOS ================= -->
+        <section id="videos" class="section section--tight" aria-labelledby="videos-title">
+            <div class="section__head" data-reveal>
+                <span class="section__index">(05)</span>
+                <h2 class="section__title" id="videos-title" data-i18n="videos.title">Vídeos</h2>
+            </div>
+
+            <div class="videos">
+                <article class="video video--featured" id="video-caminho-livre" data-reveal>
+                    <button class="video__frame" data-video="eQz4_RunxZw" data-i18n-attr="aria-label:videos.play0" aria-label="Reproduzir: Pitch Caminho Livre">
+                        <img src="https://i.ytimg.com/vi/eQz4_RunxZw/maxresdefault.jpg" alt="" loading="lazy">
+                        <span class="video__play" aria-hidden="true"></span>
+                    </button>
+                    <h3 class="video__title">Pitch Caminho Livre</h3>
+                    <p class="video__desc" data-i18n="videos.d0">Apresentação do Caminho Livre, plataforma de rotas urbanas acessíveis — 1º lugar geral na FIAP Global Solution do 2º semestre de 2026.</p>
+                </article>
+                <article class="video" data-reveal>
+                    <button class="video__frame" data-video="OfKhWtjddNM" data-i18n-attr="aria-label:videos.play1" aria-label="Reproduzir: Hangar Star Wars na Unreal Engine 5">
+                        <img src="https://i.ytimg.com/vi/OfKhWtjddNM/hqdefault.jpg" alt="" loading="lazy">
+                        <span class="video__play" aria-hidden="true"></span>
+                    </button>
+                    <h3 class="video__title">Checkpoint UE5: Hangar Star Wars</h3>
+                    <p class="video__desc" data-i18n="videos.d1">Player caminhando pela cena 3D, com colisões, iluminação e interação criada com Blueprints.</p>
+                </article>
+                <article class="video" data-reveal>
+                    <button class="video__frame" data-video="3dZJRWxZfA0" data-i18n-attr="aria-label:videos.play2" aria-label="Reproduzir: Loja de Autopeças na Unreal Engine 5">
+                        <img src="https://i.ytimg.com/vi/3dZJRWxZfA0/hqdefault.jpg" alt="" loading="lazy">
+                        <span class="video__play" aria-hidden="true"></span>
+                    </button>
+                    <h3 class="video__title" data-i18n="videos.t2">Checkpoint UE5: Loja de Autopeças</h3>
+                    <p class="video__desc" data-i18n="videos.d2">Cena 3D completa com objetos modelados, texturas e composição de cenário.</p>
+                </article>
+                <article class="video" data-reveal>
+                    <button class="video__frame" data-video="rYKECw5n5cg" data-i18n-attr="aria-label:videos.play3" aria-label="Reproduzir: Pitch Nautilus Dynamics">
+                        <img src="https://i.ytimg.com/vi/rYKECw5n5cg/hqdefault.jpg" alt="" loading="lazy">
+                        <span class="video__play" aria-hidden="true"></span>
+                    </button>
+                    <h3 class="video__title">Pitch Nautilus Dynamics</h3>
+                    <p class="video__desc" data-i18n="videos.d3">Proposta simulada para limpeza dos oceanos, com o Instituto Oceanográfico da USP e a Oceans 20.</p>
+                </article>
+                <article class="video" id="video-cultiva" data-reveal>
+                    <button class="video__frame" data-video="yYxT6P-cikA" data-i18n-attr="aria-label:videos.play4" aria-label="Reproduzir: Cultiva">
+                        <img src="https://i.ytimg.com/vi/yYxT6P-cikA/hqdefault.jpg" alt="" loading="lazy">
+                        <span class="video__play" aria-hidden="true"></span>
+                    </button>
+                    <h3 class="video__title">Cultiva</h3>
+                    <p class="video__desc" data-i18n="videos.d4">Monitoramento preditivo e irrigação automatizada com IoT e IA.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ================= CONTATO ================= -->
+        <section id="contato" class="contact" data-theme="dark" aria-labelledby="contato-title">
+            <span class="section__index" data-reveal>(06) <span data-i18n="nav.contact">Contato</span></span>
+            <h2 class="contact__title" id="contato-title">
+                <span class="line"><span class="line__inner" data-i18n="contact.line1">Vamos construir</span></span>
+                <span class="line"><span class="line__inner" data-i18n-html="contact.line2">algo <span class="accent">juntos?</span></span></span>
+            </h2>
+            <a href="mailto:gabriel221104@gmail.com" class="contact__mail" data-magnetic data-reveal>gabriel221104@gmail.com</a>
+            <ul class="contact__links" data-reveal>
+                <li><a href="https://github.com/jefbiel/" target="_blank" rel="noreferrer" class="link-arrow">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/gabrieldemendonca" target="_blank" rel="noreferrer" class="link-arrow">LinkedIn</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>© <span id="year"></span> Gabriel Mendonça</span>
+        <a href="#home" class="footer__top" data-i18n="footer.top">Voltar ao topo ↑</a>
     </footer>
-
-
-    <!-- Toast de notificação -->
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-    <!-- Script principal -->
-    <script src="js/script.js"></script>
 </body>
 </html>
