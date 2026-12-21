@@ -240,8 +240,10 @@ body.intro-done .intro { display: none; }
 
 .js .line__inner { transform: translateY(110%); transition: transform 1.2s var(--ease-out); }
 .js .line:nth-child(2) .line__inner { transition-delay: 0.08s; }
+/* Só o nome do hero entra devagar (o resto da página mantém a velocidade normal) */
+.js .hero .line__inner { transition-duration: 2.6s; transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 body.is-ready .hero .line__inner { transform: none; transition-delay: 0.15s; }
-body.is-ready .hero .line:nth-child(2) .line__inner { transition-delay: 0.22s; }
+body.is-ready .hero .line:nth-child(2) .line__inner { transition-delay: 0.45s; }
 .js .is-in .line__inner, .js .is-in.line__inner { transform: none; }
 
 .js .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease-out), transform 1s var(--ease-out); }
